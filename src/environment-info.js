@@ -24,6 +24,10 @@ class EnvironmentInfo {
 
   git() {
     function resolver(resolve) {
+      if (process.env.COMMIT_HASH) {
+        resolve(process.env.COMMIT_HASH);
+        return;
+      }
       childProcess.execFile("git", ["rev-parse", "HEAD"], function (err, stdout) {
         if (err) {
           resolve(null);
