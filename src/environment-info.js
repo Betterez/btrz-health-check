@@ -11,6 +11,10 @@ class EnvironmentInfo {
 
   ec2instanceId() {
     function resolver(resolve) {
+      if (process.env.INSTANCE_ID) {
+        resolve(process.env.INSTANCE_ID);
+        return;
+      }
       ec2("instance-id", function (err, instanceId) {
         if (err) {
           resolve("localhost");
